@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buckshot Roulette — Тактический трекер</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>BUCKSHOT TRACKER</h1>
+
+        <div class="setup" id="setupScreen">
+            <div class="setup-grid">
+                <div class="counter-box">
+                    <div class="counter-title live-text">БОЕВЫЕ (LIVE)</div>
+                    <div class="counter-controls">
+                        <button onclick="changeSetup('live', -1)">-</button>
+                        <span class="counter-value" id="setupLive">2</span>
+                        <button onclick="changeSetup('live', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="counter-box">
+                    <div class="counter-title blank-text">ХОЛОСТЫЕ (BLANK)</div>
+                    <div class="counter-controls">
+                        <button onclick="changeSetup('blank', -1)">-</button>
+                        <span class="counter-value" id="setupBlank">2</span>
+                        <button onclick="changeSetup('blank', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-start" id="startBtn" onclick="startRound()">ЗАРЯДИТЬ ОБОЙМУ</button>
+        </div>
+
+        <div class="game" id="gameScreen">
+            <div class="chances-board">
+                <div class="chance-card live-card">
+                    <div class="chance-label">ШАНС БОЕВОГО</div>
+                    <div class="chance-percent live-text" id="liveChance">50%</div>
+                </div>
+
+                <div class="chance-card blank-card">
+                    <div class="chance-label">ШАНС ХОЛОСТОГО</div>
+                    <div class="chance-percent blank-text" id="blankChance">50%</div>
+                </div>
+            </div>
+
+            <div class="remaining-bar">
+                Осталось: <strong class="live-text" id="remLive">2</strong> Боевых &nbsp;|&nbsp; <strong class="blank-text" id="remBlank">2</strong> Холостых
+            </div>
+
+            <div class="shells-hint">Кликни по будущему патрону, чтобы отметить данные из Телефона</div>
+            <div class="shells-container" id="shellsContainer"></div>
+
+            <div class="inverter-warning">
+                ⚠️ <strong>Внимание (Инвертор):</strong> Если перед выстрелом был использован Инвертор, нажимай кнопку <u>противоположного</u> типа (выстрелил боевой после инвертора — жми «Холостой»).
+            </div>
+
+            <div class="actions" id="shootButtons">
+                <button class="btn-action btn-shoot-live" id="btnShootLive" onclick="shoot('live')">Выстрел: БОЕВОЙ</button>
+                <button class="btn-action btn-shoot-blank" id="btnShootBlank" onclick="shoot('blank')">Выстрел: ХОЛОСТОЙ</button>
+            </div>
+
+            <div class="empty-screen" id="emptyScreen">
+                <h2>ОБОЙМА ПУСТА</h2>
+                <button class="btn-start" onclick="resetToSetup()">НОВЫЙ РАУНД</button>
+            </div>
+
+            <div class="secondary-actions">
+                <button class="btn-sec" onclick="undo()">↩ Отмена</button>
+                <button class="btn-sec" onclick="resetToSetup()">Сброс / Новый раунд</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
